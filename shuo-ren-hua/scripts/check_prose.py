@@ -64,6 +64,12 @@ REFERENCE_WORDS = tuple(word for word in ANAPHORS if word not in CLAUSE_CONNECTI
 FORWARD_POINTERS = ("以下", "下面", "下列", "下述", "如下")
 # Modal "该" before a question word means "should", not a demonstrative.
 NON_ANAPHOR_PREFIXES = ("其实", "其他", "其它", "其次", "那么", "该怎么", "该怎样", "该如何", "该不该", "该不会")
+DEFENSIVE_PATTERN = re.compile(
+    r"不代表|不等于|不意味着|不承诺|不能当成|不能视为|不自动|不是[^，。；！？\n]{0,15}(?:上限|标准|依据|保证|门槛)"
+    r"|(?:只是|属于)[^。！？\n]{1,24}[，,]\s*不是"
+    r"|(?:不能|不)把[^，。；！？\n]{1,20}(?:当成|当作|视为|换算成|标为)"
+    r"|无法唯一确定|不能据此|不直接据此|不直接当作|不能直接当|不解释为|不当成|尚非"
+)
 SEMANTIC_LIMITS = [
     "F01 新增事实、来源支持和亲历真实性未核验",
     "F02 否定、条件、结论强度、责任和范围是否保留未核验",
@@ -281,6 +287,14 @@ def analyze(text: str, config: dict, profile: str = "general", original: str | N
                 repeats[match.group()].append({"location": source.location(start, end), "section": block.section,
                                                "context_excerpt": re.sub(r"\s+", " ", block.text[max(0, match.start() - 25):match.end() + 55]).strip(),
                                                "claim_summary": None})
+            if block.kind != "heading":
+                defensive_matches = list(DEFENSIVE_PATTERN.finditer(block.text))
+                if len(defensive_matches) >= 2:
+                    issue("L05", block, defensive_matches[0].start(), defensive_matches[-1].end(),
+                          f"同段出现 {len(defensive_matches)} 处防御性否定或免责表述；尚未判断是否为必要业务边界。",
+                          "区分有效前提与防杠赘肉：优先将“不是/不代表/不能当成”转化为正向规则，或将极端异常统一收拢至边界章节。",
+                          {"defensive_count": len(defensive_matches),
+                           "matches": [m.group() for m in defensive_matches]})
         if settings["style"]:
             lead_in = None
             following = blocks[index + 1] if index + 1 < len(blocks) else None
