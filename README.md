@@ -4,7 +4,7 @@
 
 ![说人话：把意思讲清楚，把原意留下来](assets/shuorenhua-cover.png)
 
-[![Version](https://img.shields.io/badge/version-2.1.0-1f1a14)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.2.0-1f1a14)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-8f7650)](LICENSE)
 [![skills.sh 安装统计](https://skills.sh/b/jianghaotj/ShuoRenHua)](https://skills.sh/jianghaotj/ShuoRenHua)
 
@@ -14,7 +14,13 @@
 
 这个技能的核心任务，就是帮 AI **敲碎那层拧巴的硬壳，卸下过度防御的盔甲，用真人的说话逻辑把事儿讲透**。
 
-## 2.1 & 2.0 核心能力演进
+## 2.2、2.1 & 2.0 核心能力演进
+
+### 2.2 新增：补上简洁标准，防止改过头
+- 衡量标准增加“简不简洁”，原第 2 条改为“自不自然”：每句话都带新信息，改完一般不比原稿长，除非补了必要的解释。
+- 新增“别改过头”：口语词不扎堆，不用近亲套话替换套话；刀 5 补上机械衔接、对称排比、设问自答、破折号和装饰性格式。
+- 刀 4 不再示范“说白了就是”；刀 7 改为按密度和重复判断，区分起草与改稿，单句说准范围的否定照常保留。
+- 修正示例和对照表里新增事实、改变结论强度或自带 AI 味的正例；脚本与 `rules.json` 不变。
 
 ### 2.1 新增：专治大模型的“大白话式过度防御（防杠叠甲）”
 很多模型在经过“说人话”改写或多轮自查后，虽然不拽黑话了，但会陷入另一种灾难——**用最直白的大白话写最密集的免责声明**（“是 A，不是 B；只代表 C，不承诺 D；不能把 E 当成 F”）。**2.1 版本专门针对这一顽疾动刀**：
